@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Communication</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: white;
+            color: black;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            margin-top: 20px;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            background-color: #4a90e2;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #357ab8;
+        }
+        .section {
+            display: none;
+            margin-top: 20px;
+        }
+        .back {
+            background-color: gray;
+        }
+    </style>
+</head>
+<body>
+    <h1>Computer Communication</h1>
+    <p>Computer communication refers to the process of exchanging data or information between two or more computers through a communication medium.</p>
+
+    <button onclick="showSection('networks')">Types of Computer Networks</button>
+    <button onclick="showSection('media')">Transmission Media</button>
+    <button onclick="showSection('protocols')">Networking Protocols</button>
+    <button onclick="showSection('wireless')">Generations of Wireless Cellular Technology</button>
+
+    <!-- Networks Section -->
+    <div id="networks" class="section">
+        <h2>Types of Computer Networks</h2>
+        <p>Computer networks are systems that connect multiple computers to share information, resources, and data.</p>
+        <button onclick="showDefinition('lan')">LAN</button>
+        <button onclick="showDefinition('wan')">WAN</button>
+        <button onclick="showDefinition('man')">MAN</button>
+        <button onclick="showDefinition('pan')">PAN</button>
+        <button class="back" onclick="goBack()">Back to Home</button>
+    </div>
+
+    <div id="lan" class="section">
+        <h3>LAN (Local Area Network)</h3>
+        <p>A LAN connects computers within a small area like a home, school, or office.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="wan" class="section">
+        <h3>WAN (Wide Area Network)</h3>
+        <p>A WAN covers a large geographic area, connecting multiple LANs using routers or the internet.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="man" class="section">
+        <h3>MAN (Metropolitan Area Network)</h3>
+        <p>A MAN connects multiple LANs within a city or large campus.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="pan" class="section">
+        <h3>PAN (Personal Area Network)</h3>
+        <p>A PAN connects personal devices such as phones, laptops, or tablets within a short range.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <!-- Transmission Media -->
+    <div id="media" class="section">
+        <h2>Transmission Media</h2>
+        <p>Transmission media are the physical paths or channels used to transmit data between devices.</p>
+        <button onclick="showDefinition('physical')">Physical</button>
+        <button onclick="showDefinition('wirelessMedia')">Wireless</button>
+        <button class="back" onclick="goBack()">Back to Home</button>
+    </div>
+
+    <div id="physical" class="section">
+        <h3>Physical Media</h3>
+        <p>Physical media include cables such as coaxial, fiber optic, and twisted pair wires used for data transmission.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="wirelessMedia" class="section">
+        <h3>Wireless Media</h3>
+        <p>Wireless media use signals like radio waves, microwaves, or infrared to transmit data without cables.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <!-- Networking Protocols -->
+    <div id="protocols" class="section">
+        <h2>Networking Protocols</h2>
+        <p>Networking protocols are rules that define how data is transmitted and received across networks.</p>
+        <button onclick="showDefinition('tcpip')">TCP/IP</button>
+        <button onclick="showDefinition('http')">HTTP</button>
+        <button onclick="showDefinition('ftp')">FTP</button>
+        <button onclick="showDefinition('smtp')">SMTP</button>
+        <button onclick="showDefinition('dns')">DNS</button>
+        <button class="back" onclick="goBack()">Back to Home</button>
+    </div>
+
+    <div id="tcpip" class="section">
+        <h3>TCP/IP (Transmission Control Protocol/Internet Protocol)</h3>
+        <p>TCP/IP is a set of communication protocols used for interconnecting network devices on the internet.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="http" class="section">
+        <h3>HTTP (Hypertext Transfer Protocol)</h3>
+        <p>HTTP is the foundation of data communication on the World Wide Web, allowing webpages to be transferred between servers and browsers.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="ftp" class="section">
+        <h3>FTP (File Transfer Protocol)</h3>
+        <p>FTP is used to transfer files between computers over a network.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="smtp" class="section">
+        <h3>SMTP (Simple Mail Transfer Protocol)</h3>
+        <p>SMTP is used for sending emails between servers.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="dns" class="section">
+        <h3>DNS (Domain Name System)</h3>
+        <p>DNS translates domain names into IP addresses, allowing browsers to load websites using names instead of numbers.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <!-- Wireless Cellular Generations -->
+    <div id="wireless" class="section">
+        <h2>Generations of Wireless Cellular Technology</h2>
+        <p>Wireless cellular generations represent the evolution of mobile communication technologies from 1G to 5G and beyond.</p>
+        <button onclick="showDefinition('1g')">1G</button>
+        <button onclick="showDefinition('2g')">2G</button>
+        <button onclick="showDefinition('3g')">3G</button>
+        <button onclick="showDefinition('4g')">4G</button>
+        <button onclick="showDefinition('5g')">5G</button>
+        <button class="back" onclick="goBack()">Back to Home</button>
+    </div>
+
+    <div id="1g" class="section">
+        <h3>1G</h3>
+        <p>The first generation of wireless technology, providing analog voice communication.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="2g" class="section">
+        <h3>2G</h3>
+        <p>Introduced digital voice communication, enabling text messaging (SMS).</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="3g" class="section">
+        <h3>3G</h3>
+        <p>Enabled mobile internet access, video calls, and faster data transmission.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="4g" class="section">
+        <h3>4G</h3>
+        <p>Provided high-speed internet for HD streaming and faster browsing.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <div id="5g" class="section">
+        <h3>5G</h3>
+        <p>The latest generation with ultra-fast speeds, low latency, and support for IoT devices.</p>
+        <button class="back" onclick="goBack()">Back</button>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function showDefinition(id) {
+            document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function goBack() {
+            document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+        }
+    </script>
+</body>
+</html>
