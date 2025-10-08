@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Computer Communication — Trishia Mae Yadao (FM3C)</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4;}
+    .container {max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 10px;}
+    header {text-align: center; border-bottom: 2px solid #333; margin-bottom: 20px; padding-bottom: 10px;}
+    h1 {margin: 0;}
+    .btn {background: #333; color: white; border: none; padding: 10px 15px; border-radius: 5px; margin: 5px; cursor: pointer;}
+    .btn:hover {background: #555;}
+    .hidden {display: none;}
+    section {margin-bottom: 20px;}
+    footer {text-align: center; font-size: 13px; color: #555; border-top: 1px solid #ccc; padding-top: 10px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Computer Communication</h1>
+      <p>Created by: <strong>Trishia Mae Yadao</strong> | Section: <strong>FM3C</strong></p>
+    </header>
+
+    <nav>
+      <button class="btn" onclick="showSection('home')">Home</button>
+      <button class="btn" onclick="showSection('networks')">Types of Networks</button>
+      <button class="btn" onclick="showSection('media')">Transmission Media</button>
+      <button class="btn" onclick="showSection('protocols')">Networking Protocols</button>
+      <button class="btn" onclick="showSection('generations')">Wireless Generations</button>
+    </nav>
+
+    <main>
+      <section id="home">
+        <h2>What is Computer Communication?</h2>
+        <p>Computer communication is the process of exchanging data between two or more computing devices through a transmission medium — wired or wireless. It enables sharing of information, resources, and services across networks, allowing devices to cooperate, access remote services, and communicate in real time.</p>
+      </section>
+
+      <section id="networks" class="hidden">
+        <h2>Types of Computer Networks</h2>
+        <p>A computer network is a collection of interconnected devices that exchange data and share resources. Networks differ by size, range, and technology.</p>
+        <button class="btn" onclick="showSub('lan')">LAN</button>
+        <button class="btn" onclick="showSub('wan')">WAN</button>
+        <button class="btn" onclick="showSub('man')">MAN</button>
+        <button class="btn" onclick="showSub('pan')">PAN</button>
+        <div id="subContainer"></div>
+        <button class="btn" onclick="showSection('home')">Back to Home</button>
+      </section>
+
+      <section id="media" class="hidden">
+        <h2>Transmission Media</h2>
+        <p>Transmission media are the physical paths or wireless channels that carry data signals between devices. They determine speed, distance, and reliability.</p>
+        <button class="btn" onclick="showSub('physical')">Physical (Wired)</button>
+        <button class="btn" onclick="showSub('wireless')">Wireless</button>
+        <div id="mediaSub"></div>
+        <button class="btn" onclick="showSection('home')">Back to Home</button>
+      </section>
+
+      <section id="protocols" class="hidden">
+        <h2>Five Networking Protocols</h2>
+        <p>A protocol is a set of rules that govern how data is transmitted and interpreted by devices on a network.</p>
+        <button class="btn" onclick="showSub('tcp')">TCP</button>
+        <button class="btn" onclick="showSub('udp')">UDP</button>
+        <button class="btn" onclick="showSub('http')">HTTP</button>
+        <button class="btn" onclick="showSub('ftp')">FTP</button>
+        <button class="btn" onclick="showSub('smtp')">SMTP</button>
+        <div id="protocolSub"></div>
+        <button class="btn" onclick="showSection('home')">Back to Home</button>
+      </section>
+
+      <section id="generations" class="hidden">
+        <h2>Generations of Wireless Cellular Technology</h2>
+        <p>Cellular generations describe major leaps in mobile network technology. Each generation improves data speed, latency, and capacity.</p>
+        <button class="btn" onclick="showSub('gen')">Show Generations</button>
+        <div id="genSub"></div>
+        <button class="btn" onclick="showSection('home')">Back to Home</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by Trishia Mae Yadao | FM3C</p>
+    </footer>
+  </div>
+
+  <script>
+    function showSection(id){
+      document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById('subContainer').innerHTML='';
+      document.getElementById('mediaSub').innerHTML='';
+      document.getElementById('protocolSub').innerHTML='';
+      document.getElementById('genSub').innerHTML='';
+    }
+
+    function showSub(key){
+      const subContainer = document.getElementById('subContainer');
+      const mediaSub = document.getElementById('mediaSub');
+      const protocolSub = document.getElementById('protocolSub');
+      const genSub = document.getElementById('genSub');
+      if(subContainer) subContainer.innerHTML='';
+      if(mediaSub) mediaSub.innerHTML='';
+      if(protocolSub) protocolSub.innerHTML='';
+      if(genSub) genSub.innerHTML='';
+
+      const mapped = {
+        lan:`<p><strong>LAN:</strong> Local Area Network connects devices in a small area like a building or classroom.</p>`,
+        wan:`<p><strong>WAN:</strong> Wide Area Network covers large areas, connecting multiple LANs across cities or countries.</p>`,
+        man:`<p><strong>MAN:</strong> Metropolitan Area Network covers a city or campus area.</p>`,
+        pan:`<p><strong>PAN:</strong> Personal Area Network connects personal devices within a few meters, like Bluetooth.</p>`,
+        physical:`<p><strong>Physical (Wired):</strong> Uses cables like twisted-pair, coaxial, or fiber optic to transmit data.</p>`,
+        wireless:`<p><strong>Wireless:</strong> Uses radio, microwave, or infrared waves for communication without cables.</p>`,
+        tcp:`<p><strong>TCP:</strong> Transmission Control Protocol ensures reliable, ordered data delivery between devices.</p>`,
+        udp:`<p><strong>UDP:</strong> User Datagram Protocol sends data quickly without guaranteed delivery, used in streaming.</p>`,
+        http:`<p><strong>HTTP:</strong> Hypertext Transfer Protocol is used for transferring web pages on the Internet.</p>`,
+        ftp:`<p><strong>FTP:</strong> File Transfer Protocol transfers files between client and server.</p>`,
+        smtp:`<p><strong>SMTP:</strong> Simple Mail Transfer Protocol sends email between servers.</p>`,
+        gen:`<ul><li><strong>1G:</strong> Analog voice communication.</li><li><strong>2G:</strong> Digital voice and SMS.</li><li><strong>3G:</strong> Internet access and video calls.</li><li><strong>4G:</strong> High-speed mobile internet.</li><li><strong>5G:</strong> Ultra-fast and reliable connections for IoT and advanced apps.</li></ul>`
+      };
+
+      const content = mapped[key] || '<p>Content not found.</p>';
+
+      if(['lan','wan','man','pan'].includes(key)) subContainer.innerHTML = content;
+      else if(['physical','wireless'].includes(key)) mediaSub.innerHTML = content;
+      else if(['tcp','udp','http','ftp','smtp'].includes(key)) protocolSub.innerHTML = content;
+      else if(key==='gen') genSub.innerHTML = content;
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=> showSection('home'));
+  </script>
+</body>
+</html>
